@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kuis PELITA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">PELI<span>TA</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Buka menu navigasi" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navMenu">
+            <a href="index.html">Beranda</a>
+            <a href="kebiasaan-sehat.html">Kebiasaan Sehat</a>
+            <a href="materi-edukasi.html">Materi Edukasi</a>
+            <a href="perhatian-ibu.html">Perhatian Ibu</a>
+            <a href="1000-hpk.html">1.000 HPK</a>
+            <a href="kuis.html" class="active">Kuis</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO KUIS -->
+    <section class="quiz-hero">
+        <div class="quiz-hero-content">
+            <span class="quiz-label">Uji Pengetahuan Bunda</span>
+
+            <h1>Yuk, Ikuti Kuis <span>PELITA!</span></h1>
+
+            <p>
+                Sudah membaca materi edukasi PELITA?
+                Sekarang saatnya menguji pemahaman Bunda tentang
+                gizi dan kesehatan balita melalui kuis sederhana.
+            </p>
+
+            <div class="quiz-info">
+                <div class="quiz-info-item">
+                    <strong>10</strong>
+                    <span>Pertanyaan</span>
+                </div>
+
+                <div class="quiz-info-item">
+                    <strong>4</strong>
+                    <span>Pilihan Jawaban</span>
+                </div>
+
+                <div class="quiz-info-item">
+                    <strong>100</strong>
+                    <span>Nilai Maksimal</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- AREA KUIS -->
+    <section class="quiz-section">
+
+        <audio id="quizMusic" src="audio/ssstik.io_1796917997317.mp3" loop></audio>
+        <!-- HALAMAN AWAL -->
+        <div class="quiz-start-card" id="quizStart">
+
+            <div class="quiz-icon">📝</div>
+
+            <h2>Siap Mengikuti Kuis?</h2>
+
+            <p>
+                Isi nama terlebih dahulu sebelum memulai.
+                Bacalah setiap pertanyaan dengan teliti dan pilih
+                jawaban yang menurut Bunda paling tepat.
+            </p>
+
+            <div class="quiz-name-group">
+                <label for="participantName">Nama Peserta</label>
+
+                <input type="text" id="participantName" placeholder="Masukkan nama Bunda..." autocomplete="name">
+            </div>
+
+            <button type="button" class="btn-quiz" id="startQuiz">
+                Mulai Kuis
+            </button>
+
+            <p class="quiz-note">
+                Pastikan Bunda sudah mempelajari materi edukasi PELITA.
+            </p>
+
+        </div>
+
+
+        <!-- HALAMAN PERTANYAAN -->
+        <div class="quiz-question-card" id="quizQuestion" hidden>
+
+            <div class="quiz-progress-header">
+                <span id="questionNumber">Pertanyaan 1 dari 10</span>
+                <span id="questionProgress">10%</span>
+            </div>
+
+            <div class="quiz-progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="quiz-question-content">
+
+                <span class="quiz-topic" id="questionTopic">
+                    Mengenal Posyandu
+                </span>
+
+                <h2 id="questionText">
+                    Pertanyaan akan muncul di sini.
+                </h2>
+
+                <div class="quiz-options" id="answerOptions">
+                    <!-- Pilihan jawaban akan dibuat melalui JavaScript -->
+                </div>
+
+            </div>
+
+            <div class="quiz-navigation">
+                <button type="button" class="btn-quiz" id="nextQuestion" disabled>
+                    Jawaban Selanjutnya
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- HALAMAN HASIL -->
+        <div class="quiz-result-card" id="quizResult" hidden>
+
+            <div class="quiz-result-icon">🎉</div>
+
+            <span class="quiz-label">Hasil Kuis</span>
+
+            <h2>Selamat, <span id="resultName">Bunda</span>!</h2>
+
+            <p class="quiz-result-description">
+                Bunda telah menyelesaikan seluruh pertanyaan kuis PELITA.
+            </p>
+
+            <div class="quiz-score">
+                <span>Nilai Bunda</span>
+                <strong id="finalScore">0</strong>
+                <small>dari 100</small>
+            </div>
+
+            <div class="quiz-result-summary">
+
+                <div class="result-summary-item">
+                    <strong id="correctAnswers">0</strong>
+                    <span>Jawaban Benar</span>
+                </div>
+
+                <div class="result-summary-item">
+                    <strong id="wrongAnswers">0</strong>
+                    <span>Jawaban Salah</span>
+                </div>
+
+                <div class="result-summary-item">
+                    <strong id="totalAnswers">10</strong>
+                    <span>Total Soal</span>
+                </div>
+
+            </div>
+
+            <div class="quiz-feedback">
+                <h3 id="resultMessage">Terus semangat belajar, Bunda!</h3>
+
+                <p>
+                    Terima kasih sudah mengikuti kuis edukasi PELITA.
+                    Semoga materi yang dipelajari dapat bermanfaat
+                    untuk menjaga kesehatan si kecil.
+                </p>
+            </div>
+
+            <div class="quiz-review">
+                <h3>Pembahasan Jawaban</h3>
+
+                <div id="answerReview">
+                    <!-- Pembahasan akan ditampilkan melalui JavaScript -->
+                </div>
+            </div>
+
+            <button type="button" class="btn-quiz" id="restartQuiz">
+                Ulangi Kuis
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>PELITA</h2>
+        <p>Pedoman Edukasi Ibu tentang Gizi dan Kesehatan Balita</p>
+
+        <div class="footer-bottom">
+            © 2026 PELITA. Tim Sinara.
+        </div>
+    </footer>
+
+
+    <script src="js/script.js"></script>
+    <script src="js/kuis.js"></script>
+
+</body>
+
+</html>
